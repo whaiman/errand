@@ -1,9 +1,9 @@
 import asyncio
 import logging
 from pathlib import Path
-from typing import cast
 
 import httpx
+
 from errand.core.crypto import (
     compute_shared_key,
     decrypt_payload,
@@ -100,7 +100,7 @@ class ApiClient:
                 raise RuntimeError(f"Server returned {response.status_code}: {detail}")
 
             # Response is encrypted
-            return cast(bytes, response.content)
+            return response.content
 
     async def decrypt_response(self, response_payload: bytes) -> bytes:
         """Decrypt the server response."""

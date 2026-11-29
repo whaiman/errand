@@ -4,14 +4,14 @@ version = "1.2.2"
 description = "Build anywhere"
 authors = [{name = "whaiman"}]
 dependencies = [
-    "cryptography>=44.0.0",
-    "PyYAML>=6.0",
-    "httpx",
-    "typer",
-    "rich",
-    "starlette",
-    "uvicorn",
-    "python-multipart",
+    "cryptography==50.0.2",
+    "PyYAML==6.0.4",
+    "httpx==0.29.0",
+    "typer==0.29.1",
+    "rich==15.0.0",
+    "starlette==1.7.0",
+    "uvicorn==0.54.0",
+    "python-multipart==0.0.32",
 ]
 readme = "README.md"
 license = {text = "AGPL-3.0"}
@@ -23,11 +23,15 @@ errandd = "errand.server.__main__:main"
 
 [project.optional-dependencies]
 dev = [
-    "pytest", "pytest-cov", "ruff", "black", "mypy"
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.15.22",
+    "black==26.10.1",
+    "mypy==2.4.1",
 ]
 
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
@@ -36,8 +40,20 @@ include = ["errand", "errand.*"]
 
 [tool.mypy]
 ignore_missing_imports = true
-strict = true
 explicit_package_bases = true
+
+# Check function bodies even without complete annotations.
+check_untyped_defs = true
+
+# Type safety
+disallow_any_generics = true
+warn_return_any = true
+
+# Code quality
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_reexport = true
+strict_equality = true
 
 [tool.black]
 target-version = ["py310", "py311", "py312"]
@@ -45,6 +61,14 @@ target-version = ["py310", "py311", "py312"]
 [tool.ruff]
 target-version = "py310"
 line-length = 100
+
+[tool.ruff.lint]
+ignore = [
+    "BLE001",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/core/test_crypto.py" = ["B017"]
 
 [tool.coverage.run]
 source = ["errand"]

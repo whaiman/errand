@@ -6,11 +6,12 @@ from pathlib import Path
 import psutil
 import typer
 import uvicorn
-from errand import __version__
-from errand.core.config import SERVER_CONFIG_PATH, _secure_dump, load_server_config
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+
+from errand import __version__
+from errand.core.config import SERVER_CONFIG_PATH, _secure_dump, load_server_config
 
 app = typer.Typer(name="errandd", help="Errand Server Control Panel")
 console = Console()
@@ -22,7 +23,7 @@ def _process_is_running(pid: int) -> bool:
     """Return True if a process with the given PID is alive."""
     try:
         proc = psutil.Process(pid)
-        return proc.status() != psutil.STATUS_ZOMBIE
+        return bool(proc.status() != psutil.STATUS_ZOMBIE)
     except psutil.NoSuchProcess:
         return False
 

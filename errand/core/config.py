@@ -4,7 +4,7 @@ import stat
 from pathlib import Path
 from typing import Any
 
-import yaml  # type: ignore
+import yaml
 
 # We use per-project configuration files by default
 SERVER_CONFIG_PATH = Path.cwd() / "errandd.yaml"

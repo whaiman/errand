@@ -2,7 +2,6 @@ import asyncio
 import hmac
 import json
 import logging
-import os
 import shutil
 import tarfile
 import tempfile
@@ -11,6 +10,12 @@ import uuid
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
+
+from starlette.applications import Starlette
+from starlette.background import BackgroundTask
+from starlette.requests import Request
+from starlette.responses import JSONResponse, Response
+from starlette.routing import Route
 
 from errand.core.checksum import verify_checksum
 from errand.core.config import load_server_config
@@ -27,11 +32,6 @@ from errand.server.buildinfo import generate as make_buildinfo
 from errand.server.compiler.fallback import run_fallback_compilation
 from errand.server.compiler.runner import get_repro_flags, run_compilation
 from errand.server.jobs.store import job_store
-from starlette.applications import Starlette
-from starlette.background import BackgroundTask
-from starlette.requests import Request
-from starlette.responses import JSONResponse, Response
-from starlette.routing import Route
 
 # 1. Initialize App and Logger first so we can use them
 logger = logging.getLogger("errand")
@@ -260,9 +260,9 @@ async def compile(request: Request) -> Response:
             background=BackgroundTask(shutil.rmtree, work_dir, True),
         )
 
-    except Exception as e:
+    except Exception:
         shutil.rmtree(work_dir, ignore_errors=True)
-        logger.exception("Unexpected error: %s", e)
+        logger.exception("Unexpected error")
         return JSONResponse({"detail": "Internal server error"}, status_code=500)
 
 

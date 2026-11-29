@@ -11,6 +11,10 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from rich.console import Console
+from rich.logging import RichHandler
+from rich.progress import Progress, SpinnerColumn, TextColumn
+
 from errand.client.collect import collect_sources
 from errand.client.manifest import generate_build_manifest
 from errand.client.transport.api import ApiClient
@@ -19,9 +23,6 @@ from errand.core.config import load_client_config
 from errand.core.manifest import SOURCE_EXTENSIONS, BuildManifest
 from errand.core.platforms import PLATFORM_MAP
 from errand.core.security import safe_extract
-from rich.console import Console
-from rich.logging import RichHandler
-from rich.progress import Progress, SpinnerColumn, TextColumn
 
 app = typer.Typer(name="Errand", help="Errand Client")
 console = Console()
@@ -40,7 +41,7 @@ def _version_callback(value: bool) -> None:
         raise typer.Exit()
 
 
-@app.callback()  # type: ignore[untyped-decorator]
+@app.callback()
 def callback(
     version: Annotated[
         bool | None,
@@ -586,7 +587,7 @@ def compile(
             shutil.rmtree(work_dir, ignore_errors=True)
 
 
-@app.command()  # type: ignore[untyped-decorator]
+@app.command()
 def init(
     entry_point: Annotated[Path, typer.Argument(help="Main .c / .cpp file")],
     output: str | None = typer.Option(
