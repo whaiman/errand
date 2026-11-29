@@ -7,8 +7,8 @@ from typing import Any
 import yaml
 
 # We use per-project configuration files by default
-SERVER_CONFIG_PATH = Path.cwd() / "errandd.yaml"
-CLIENT_CONFIG_PATH = Path.cwd() / "errand.yaml"
+SERVER_CONFIG_PATH = Path("errandd.yaml")
+CLIENT_CONFIG_PATH = Path("errand.yaml")
 
 
 def _secure_dump(config: dict[str, Any], path: Path) -> None:
