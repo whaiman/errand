@@ -22,9 +22,7 @@ def run_fallback_compilation(src_path: Path, output_file: Path) -> CompilationRe
     logger.info("Running fallback: %s", " ".join(cmd))
 
     try:
-        proc = subprocess.run(
-            cmd, capture_output=True, text=True, timeout=60
-        )
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         duration = time.perf_counter() - start_time
         return CompilationResult(
             returncode=proc.returncode,
