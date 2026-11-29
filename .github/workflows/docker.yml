@@ -15,7 +15,6 @@ concurrency:
 env:
   REGISTRY: ghcr.io
 
-
 permissions:
   contents: read
   packages: write
@@ -38,9 +37,9 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-          
+
       - name: Set lowercase image name
-         run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}-server" >> "$GITHUB_ENV"
+        run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}-server" >> "$GITHUB_ENV"
 
       - name: Extract metadata (tags, labels)
         id: meta
