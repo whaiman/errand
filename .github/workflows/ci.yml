@@ -68,7 +68,7 @@ jobs:
         include:
           # Cross-platform sanity: the client is pure-python and must import
           # cleanly on the OS most Termux/desktop users actually run it from.
-          - os: windows-latest
+          - os: windows-2025
             python-version: "3.11"
     runs-on: ${{ matrix.os }}
     steps:
