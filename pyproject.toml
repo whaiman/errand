@@ -12,6 +12,7 @@ dependencies = [
     "starlette==1.7.0",
     "uvicorn==0.54.0",
     "python-multipart==0.0.32",
+    "psutil>=5.9.0",
 ]
 readme = "README.md"
 license = {text = "AGPL-3.0"}

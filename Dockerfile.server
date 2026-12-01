@@ -8,7 +8,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends gcc && rm -rf /
 # Copy code and project configuration
 COPY errand/ ./errand/
 COPY pyproject.toml .
-COPY README.md .
 
 # Install only server dependencies and the errandd entry point
 RUN pip install --user --no-cache-dir ".[server]"
