@@ -18,7 +18,7 @@ permissions:
 jobs:
   lint:
     name: Lint (ruff + black)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
 
@@ -38,7 +38,7 @@ jobs:
 
   typecheck:
     name: Type check (mypy)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # Advisory only for now: the codebase carries pre-existing mypy debt
     # (missing return annotations, a few redundant casts). This surfaces
     # it on every PR without blocking merges until it's paid down.
@@ -63,12 +63,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [ubuntu-26.04]
         python-version: ["3.10", "3.11", "3.12"]
         include:
           # Cross-platform sanity: the client is pure-python and must import
           # cleanly on the OS most Termux/desktop users actually run it from.
-          - os: windows-latest
+          - os: windows-2025
             python-version: "3.11"
     runs-on: ${{ matrix.os }}
     steps:
@@ -88,7 +88,7 @@ jobs:
   build-check:
     name: Build sanity check
     needs: lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
 
